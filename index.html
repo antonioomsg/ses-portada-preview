@@ -96,14 +96,14 @@ header.top .menu-btn{display:none}
 /* nuestros planes */
 .lib .head{align-items:flex-end}
 .lib .sub{margin:0;font-family:Mercury,Georgia,serif;font-style:italic;font-size:16px;color:var(--soft)}
-.lib .grid.g5{grid-template-columns:repeat(5,1fr);gap:4px 12px}
+.lib .grid.g3{grid-template-columns:repeat(3,1fr);gap:4px 20px}
 .plan{display:block}
-.plan img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--tile);transition:opacity .4s}
+.plan img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--tile);transition:opacity .4s}
 @media(hover:hover){.plan:hover img{opacity:.88}}
 .plan .k{display:block;margin:14px 0 6px;color:var(--soft)}
 .plan h3{margin:14px 0 4px;font-weight:400;font-size:19px}
 .plan p{margin:0 0 24px;font-family:Mercury,Georgia,serif;font-size:15px;line-height:1.45;color:var(--soft)}
-@media(max-width:860px){.lib .grid.g5{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px}.lib .grid.g5::-webkit-scrollbar{display:none}.plan{flex:0 0 58vw;scroll-snap-align:start}}
+@media(max-width:860px){.lib .grid.g3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px}.lib .grid.g3::-webkit-scrollbar{display:none}.plan{flex:0 0 78vw;scroll-snap-align:start}}
 
 
 /* carrusel de portada */
@@ -363,31 +363,21 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
     <h2 data-en="Our plans">Nuestros planes</h2>
     <p class="sub" data-en="What we do in summer in Mallorca.">Lo que hacemos en verano en Mallorca.</p>
   </div>
-  <div class="grid g5">
+  <div class="grid g3">
     <a class="plan" id="plan-leer" href="#planes" data-plan="leer">
       <img src="img/lib_libros.jpg" alt="Hombre leyendo en una tumbona en una terraza de piedra" loading="lazy" style="object-position:50% 50%">
       <h3 data-en="Read">Leer</h3>
       <p data-en="The books we are taking this summer.">Los libros que nos llevamos este verano.</p>
     </a>
-    <a class="plan" id="plan-comer" href="#planes" data-plan="comer">
-      <img src="img/e2_1-10_164746.jpg" alt="Manos con madroños" loading="lazy" style="object-position:50% 30%">
-      <h3 data-en="Eat">Comer</h3>
-      <p data-en="Places where we eat on the island.">Sitios donde comemos en la isla.</p>
-    </a>
-    <a class="plan" id="plan-salir" href="#planes" data-plan="salir">
+    <a class="plan" id="plan-comer-y-salir" href="#planes" data-plan="comer-y-salir">
       <img src="img/lib_musica.jpg" alt="Dos personas en un descapotable" loading="lazy" style="object-position:70% 50%">
-      <h3 data-en="Go out">Salir</h3>
-      <p data-en="Bars and terraces for the evening.">Bares y terrazas para la tarde.</p>
+      <h3 data-en="Eat and go out">Comer y salir</h3>
+      <p data-en="Where we eat and where we go for a drink in the evening.">Dónde comemos y dónde tomamos algo por la tarde.</p>
     </a>
-    <a class="plan" id="plan-deporte" href="#planes" data-plan="deporte">
-      <img src="img/e2_1-10_175330.jpg" alt="Hombre saliendo del mar sobre las rocas" loading="lazy" style="object-position:50% 45%">
-      <h3 data-en="Sport">Deporte</h3>
-      <p data-en="Where to swim and go sailing.">Dónde nadar y salir a navegar.</p>
-    </a>
-    <a class="plan" id="plan-excursiones" href="#planes" data-plan="excursiones">
+    <a class="plan" id="plan-deporte-y-excursiones" href="#planes" data-plan="deporte-y-excursiones">
       <img src="img/lib_isla.jpg" alt="Vista de Deià y el mar desde la montaña" loading="lazy" style="object-position:50% 50%">
-      <h3 data-en="Day trips">Excursiones</h3>
-      <p data-en="Walks and boat trips around the island.">Rutas a pie y en barco por la isla.</p>
+      <h3 data-en="Sport and day trips">Deporte y excursiones</h3>
+      <p data-en="Where to swim, sail and walk on the island.">Dónde nadar, navegar y caminar por la isla.</p>
     </a>
   </div>
 </section>
