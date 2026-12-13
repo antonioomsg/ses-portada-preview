@@ -367,10 +367,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
 
   // menú del móvil
   const drawer=document.getElementById('drawer'),openBtn=document.getElementById('menu-open');
-  const setMenu=on=>{drawer.classList.toggle('on',on);drawer.setAttribute('aria-hidden',!on);openBtn.setAttribute('aria-expanded',on);document.body.style.overflow=on?'hidden':''};
+  const setMenu=on=>{const was=drawer.classList.contains('on');drawer.classList.toggle('on',on);if(was&&!on)openBtn.focus({preventScroll:true});drawer.setAttribute('aria-hidden',!on);openBtn.setAttribute('aria-expanded',on);document.body.style.overflow=on?'hidden':''};
   const closeBtn=document.getElementById('menu-close');
   openBtn.onclick=()=>{setMenu(true);setTimeout(()=>closeBtn.focus(),50)};
-  closeBtn.onclick=()=>{setMenu(false);openBtn.focus()};
+  closeBtn.onclick=()=>setMenu(false);
   drawer.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>setMenu(false)));
 
   // punto -> lleva a su prenda y la marca
