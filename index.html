@@ -41,26 +41,28 @@ header.solid .logo{filter:none}
 .duo figure::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(to top,rgba(20,16,12,.38),transparent);pointer-events:none}
 
 /* puntos */
-.dot{position:absolute;z-index:4;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px}
-.dot i{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:500;box-shadow:0 0 0 6px rgba(255,255,255,.28);transition:box-shadow .2s}
-.dot:hover i,.dot:focus-visible i{box-shadow:0 0 0 9px rgba(255,255,255,.35)}
-.dot span{background:rgba(245,242,234,.96);color:var(--ink);font-size:12px;padding:5px 10px;white-space:nowrap;opacity:0;transform:translateX(-4px);transition:.2s;pointer-events:none}
+.dot{position:absolute;z-index:4;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:10px}
+.dot i{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.22);transition:box-shadow .3s,transform .3s;flex:0 0 auto}
+.dot:hover i,.dot:focus-visible i,.dot.hot i{transform:scale(1.25);box-shadow:0 0 0 9px rgba(255,255,255,.3)}
+.dot span{font-family:"Playfair Display",serif;font-style:italic;color:#fff;font-size:14px;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.45);opacity:0;transform:translateX(-4px);transition:.25s;pointer-events:none}
 .dot.l{flex-direction:row-reverse}
 .dot.l span{transform:translateX(4px)}
-.dot:hover span,.dot:focus-visible span{opacity:1;transform:none}
+.dot:hover span,.dot:focus-visible span,.dot.hot span{opacity:1;transform:none}
 
 /* fila de producto */
-.row{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:2px 0 0;background:var(--bg)}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 10px 0;background:var(--bg)}
 .card{position:relative;background:var(--bg);display:block}
 .card .im{aspect-ratio:3/4;background:var(--card);overflow:hidden;position:relative}
 .card .im img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .8s ease}
 .card:hover .im img{transform:scale(1.03)}
-.card .n{position:absolute;left:12px;top:12px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:10.5px;font-weight:500}
 .card .tag{position:absolute;right:12px;top:14px;font-size:10.5px;letter-spacing:.14em}
-.card .meta{display:flex;justify-content:space-between;gap:10px;padding:12px max(1.2vw,12px) 26px}
-.card .meta b{font-weight:400;display:block}
-.card .meta small{color:var(--soft);font-size:12.5px}
-.card.flash .im{outline:2px solid var(--ink);outline-offset:-2px}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 2px 34px}
+.card .meta b{font-family:"Playfair Display",serif;font-weight:400;font-size:16px;display:block;line-height:1.2}
+.card .meta>span:last-child{font-size:13px;color:var(--soft)}
+.card.hot .meta b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.card .meta small{color:var(--soft);font-size:12px;letter-spacing:.04em}
+.card.flash .im img{transform:scale(1.04)}
+.card.flash .meta b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .card.edit .im{display:grid;place-items:end start;padding:22px;background:#1A1815;color:#EEE8DC}
 .card.edit .im img{position:absolute;inset:0;opacity:.55}
 .card.edit .im div{position:relative}
@@ -165,23 +167,23 @@ footer .brand p{color:var(--soft);max-width:34ch;margin:0}
     <figure>
       <div class="loading"><img src="img/ses_sun.png" alt=""></div>
       <img class="ph" src="img/asp_story_alt.jpg" alt="Dos hombres con camisas de lino contra una pared de piedra" style="object-position:50% 50%">
-      <a class="dot" href="#c1" style="left:22%;top:60%"><i>1</i><span>Biel · Arena</span></a>
-      <a class="dot l" href="#c2" style="left:73%;top:55%"><i>2</i><span>Miquel · Pino Mediterraneo</span></a>
-      <a class="dot l" href="#c3" style="left:72%;top:91%"><i>3</i><span>Llorenç · Piedra de Santanyí</span></a>
+      <a class="dot" href="#c1" style="left:22%;top:60%"><i></i><span>Biel · Arena</span></a>
+      <a class="dot l" href="#c2" style="left:73%;top:55%"><i></i><span>Miquel · Pino Mediterraneo</span></a>
+      <a class="dot l" href="#c3" style="left:72%;top:91%"><i></i><span>Llorenç · Piedra de Santanyí</span></a>
       <figcaption><span class="t" data-en="Linen, in the shade">Lino, a la sombra</span><span class="s" data-en="SHOP LINEN">VER LINO</span></figcaption>
     </figure>
     <figure>
       <div class="loading"><img src="img/ses_sun.png" alt=""></div>
       <img class="ph" src="img/e2_3-10_183103.jpg" alt="Hombre con sobrecamisa azul noche en un jardín" style="object-position:50% 40%">
-      <a class="dot l" href="#c4" style="left:58%;top:60%"><i>4</i><span>Biel · Nit</span></a>
+      <a class="dot l" href="#c4" style="left:58%;top:60%"><i></i><span>Biel · Nit</span></a>
       <figcaption><span class="t">Lights of Late Summer</span><span class="s" data-en="READ THE EDITORIAL">LEER EL EDITORIAL</span></figcaption>
     </figure>
   </div>
   <div class="row">
-    <a class="card" id="c1" href="https://www.sespalma.com/products/biel?variant=55264696762633"><div class="im"><img src="img/p_biel_arena.jpg" alt="Biel en arena" loading="lazy"><span class="n">1</span></div><div class="meta"><span><b>Biel</b><small>Arena</small></span><span>€235</span></div></a>
-    <a class="card" id="c2" href="https://www.sespalma.com/products/miquel?variant=45357033554185"><div class="im"><img src="img/p_miquel_pino.jpg" alt="Miquel en pino mediterráneo" loading="lazy"><span class="n">2</span></div><div class="meta"><span><b>Miquel</b><small>Pino Mediterraneo</small></span><span>€185</span></div></a>
-    <a class="card" id="c3" href="https://www.sespalma.com/products/llorenc?variant=44214317318409"><div class="im"><img src="img/p_llorenc_piedra.jpg" alt="Llorenç en piedra de Santanyí" loading="lazy" style="object-position:50% 70%"><span class="n">3</span></div><div class="meta"><span><b>Llorenç</b><small>Piedra de Santanyí</small></span><span>€215</span></div></a>
-    <a class="card" id="c4" href="https://www.sespalma.com/products/biel?variant=57002227007753"><div class="im"><img src="img/p_biel_nit.jpg" alt="Biel en azul noche" loading="lazy"><span class="n">4</span><span class="tag" data-en="NEW">NOVEDAD</span></div><div class="meta"><span><b>Biel</b><small>Nit</small></span><span>€235</span></div></a>
+    <a class="card" id="c1" href="https://www.sespalma.com/products/biel?variant=55264696762633"><div class="im"><img src="img/p_biel_arena.jpg" alt="Biel en arena" loading="lazy"></div><div class="meta"><span><b>Biel</b><small>Arena</small></span><span>€235</span></div></a>
+    <a class="card" id="c2" href="https://www.sespalma.com/products/miquel?variant=45357033554185"><div class="im"><img src="img/p_miquel_pino.jpg" alt="Miquel en pino mediterráneo" loading="lazy"></div><div class="meta"><span><b>Miquel</b><small>Pino Mediterraneo</small></span><span>€185</span></div></a>
+    <a class="card" id="c3" href="https://www.sespalma.com/products/llorenc?variant=44214317318409"><div class="im"><img src="img/p_llorenc_piedra.jpg" alt="Llorenç en piedra de Santanyí" loading="lazy" style="object-position:50% 70%"></div><div class="meta"><span><b>Llorenç</b><small>Piedra de Santanyí</small></span><span>€215</span></div></a>
+    <a class="card" id="c4" href="https://www.sespalma.com/products/biel?variant=57002227007753"><div class="im"><img src="img/p_biel_nit.jpg" alt="Biel en azul noche" loading="lazy"><span class="tag" data-en="NEW">NOVEDAD</span></div><div class="meta"><span><b>Biel</b><small>Nit</small></span><span>€235</span></div></a>
   </div>
 </section>
 
@@ -191,23 +193,23 @@ footer .brand p{color:var(--soft);max-width:34ch;margin:0}
     <figure>
       <div class="loading"><img src="img/ses_sun.png" alt=""></div>
       <img class="ph" src="img/e2_3-10_135726.jpg" alt="Dos amigos en un muelle junto a las barcas" loading="lazy">
-      <a class="dot" href="#c5" style="left:62%;top:58%"><i>5</i><span>Lucas · Cala</span></a>
-      <a class="dot" href="#c6" style="left:40%;top:72%"><i>6</i><span>Joan · Pino Mediterraneo</span></a>
-      <a class="dot l" href="#c7" style="left:61%;top:74%"><i>7</i><span>Salvador · Miramar</span></a>
+      <a class="dot" href="#c5" style="left:62%;top:58%"><i></i><span>Lucas · Cala</span></a>
+      <a class="dot" href="#c6" style="left:40%;top:72%"><i></i><span>Joan · Pino Mediterraneo</span></a>
+      <a class="dot l" href="#c7" style="left:61%;top:74%"><i></i><span>Salvador · Miramar</span></a>
       <figcaption><span class="t" data-en="From the harbour">Desde el puerto</span><span class="s" data-en="SHOP SWIM">VER BAÑADORES</span></figcaption>
     </figure>
     <figure>
       <div class="loading"><img src="img/ses_sun.png" alt=""></div>
       <img class="ph" src="img/e2_1-10_175330.jpg" alt="Hombre saliendo del mar sobre las rocas" loading="lazy">
-      <a class="dot" href="#c8" style="left:47%;top:58%"><i>8</i><span>Salvador · Bendinat Vermell</span></a>
+      <a class="dot" href="#c8" style="left:47%;top:58%"><i></i><span>Salvador · Bendinat Vermell</span></a>
       <figcaption><span class="t" data-en="The last swim">El último baño</span><span class="s" data-en="SHOP SWIM">VER BAÑADORES</span></figcaption>
     </figure>
   </div>
   <div class="row">
-    <a class="card" id="c5" href="https://www.sespalma.com/products/raul?variant=55264710230281"><div class="im"><img src="img/p_lucas_cala.jpg" alt="Lucas en cala" loading="lazy"><span class="n">5</span></div><div class="meta"><span><b>Lucas</b><small>Cala</small></span><span>€145</span></div></a>
-    <a class="card" id="c6" href="https://www.sespalma.com/products/joan?variant=55264716652809"><div class="im"><img src="img/p_joan_pino.jpg" alt="Joan en pino mediterráneo" loading="lazy" style="object-position:50% 45%"><span class="n">6</span></div><div class="meta"><span><b>Joan</b><small>Pino Mediterraneo</small></span><span>€195</span></div></a>
-    <a class="card" id="c7" href="https://www.sespalma.com/products/salvador-miramar"><div class="im"><img src="img/p_salvador_miramar.jpg" alt="Salvador en Miramar" loading="lazy" style="object-position:50% 45%"><span class="n">7</span></div><div class="meta"><span><b>Salvador</b><small>Miramar</small></span><span>€195</span></div></a>
-    <a class="card" id="c8" href="https://www.sespalma.com/products/salvador-bendinat-vermell?variant=45406687166729"><div class="im"><img src="img/p_bendinat_vermell.jpg" alt="Salvador en Bendinat Vermell" loading="lazy" style="object-position:50% 45%"><span class="n">8</span></div><div class="meta"><span><b>Salvador</b><small>Bendinat Vermell</small></span><span>€195</span></div></a>
+    <a class="card" id="c5" href="https://www.sespalma.com/products/raul?variant=55264710230281"><div class="im"><img src="img/p_lucas_cala.jpg" alt="Lucas en cala" loading="lazy"></div><div class="meta"><span><b>Lucas</b><small>Cala</small></span><span>€145</span></div></a>
+    <a class="card" id="c6" href="https://www.sespalma.com/products/joan?variant=55264716652809"><div class="im"><img src="img/p_joan_pino.jpg" alt="Joan en pino mediterráneo" loading="lazy" style="object-position:50% 45%"></div><div class="meta"><span><b>Joan</b><small>Pino Mediterraneo</small></span><span>€195</span></div></a>
+    <a class="card" id="c7" href="https://www.sespalma.com/products/salvador-miramar"><div class="im"><img src="img/p_salvador_miramar.jpg" alt="Salvador en Miramar" loading="lazy" style="object-position:50% 45%"></div><div class="meta"><span><b>Salvador</b><small>Miramar</small></span><span>€195</span></div></a>
+    <a class="card" id="c8" href="https://www.sespalma.com/products/salvador-bendinat-vermell?variant=45406687166729"><div class="im"><img src="img/p_bendinat_vermell.jpg" alt="Salvador en Bendinat Vermell" loading="lazy" style="object-position:50% 45%"></div><div class="meta"><span><b>Salvador</b><small>Bendinat Vermell</small></span><span>€195</span></div></a>
   </div>
 </section>
 
@@ -222,21 +224,21 @@ footer .brand p{color:var(--soft);max-width:34ch;margin:0}
     <figure>
       <div class="loading"><img src="img/ses_sun.png" alt=""></div>
       <img class="ph" src="img/e2_1-10_145714.jpg" alt="Hombre con camisa blanca en una calle de piedra" loading="lazy" style="object-position:50% 45%">
-      <a class="dot l" href="#c9" style="left:48%;top:40%"><i>9</i><span>Martí · Marès</span></a>
-      <a class="dot l" href="#c10" style="left:47%;top:88%"><i>10</i><span>Llorenç · Marino</span></a>
+      <a class="dot l" href="#c9" style="left:48%;top:40%"><i></i><span>Martí · Marès</span></a>
+      <a class="dot l" href="#c10" style="left:47%;top:88%"><i></i><span>Llorenç · Marino</span></a>
       <figcaption><span class="t" data-en="Palma, late afternoon">Palma, por la tarde</span><span class="s" data-en="SHOP">VER</span></figcaption>
     </figure>
     <figure>
       <div class="loading"><img src="img/ses_sun.png" alt=""></div>
       <img class="ph" src="img/e2_1-10_164746.jpg" alt="Manos con madroños y una camisa de lino roja" loading="lazy" style="object-position:50% 25%">
-      <a class="dot" href="#c11" style="left:44%;top:16%"><i>11</i><span>Emilio · Vermell</span></a>
+      <a class="dot" href="#c11" style="left:44%;top:16%"><i></i><span>Emilio · Vermell</span></a>
       <figcaption><span class="t" data-en="Strawberry trees">Madroños</span><span class="s" data-en="SHOP">VER</span></figcaption>
     </figure>
   </div>
   <div class="row">
-    <a class="card" id="c9" href="https://www.sespalma.com/products/domingo-copia"><div class="im"><img src="img/p_marti_mares.jpg" alt="Martí en marès" loading="lazy"><span class="n">9</span></div><div class="meta"><span><b>Martí</b><small>Marès</small></span><span>€150</span></div></a>
-    <a class="card" id="c10" href="https://www.sespalma.com/products/llorenc?variant=44214317351177"><div class="im"><img src="img/p_llorenc_marino.jpg" alt="Llorenç en marino" loading="lazy" style="object-position:50% 60%"><span class="n">10</span></div><div class="meta"><span><b>Llorenç</b><small>Marino</small></span><span>€215</span></div></a>
-    <a class="card" id="c11" href="https://www.sespalma.com/products/emilio?variant=45357027950857"><div class="im"><img src="img/p_emilio_vermell.jpg" alt="Emilio en vermell" loading="lazy"><span class="n">11</span></div><div class="meta"><span><b>Emilio</b><small>Vermell</small></span><span>€160</span></div></a>
+    <a class="card" id="c9" href="https://www.sespalma.com/products/domingo-copia"><div class="im"><img src="img/p_marti_mares.jpg" alt="Martí en marès" loading="lazy"></div><div class="meta"><span><b>Martí</b><small>Marès</small></span><span>€150</span></div></a>
+    <a class="card" id="c10" href="https://www.sespalma.com/products/llorenc?variant=44214317351177"><div class="im"><img src="img/p_llorenc_marino.jpg" alt="Llorenç en marino" loading="lazy" style="object-position:50% 60%"></div><div class="meta"><span><b>Llorenç</b><small>Marino</small></span><span>€215</span></div></a>
+    <a class="card" id="c11" href="https://www.sespalma.com/products/emilio?variant=45357027950857"><div class="im"><img src="img/p_emilio_vermell.jpg" alt="Emilio en vermell" loading="lazy"></div><div class="meta"><span><b>Emilio</b><small>Vermell</small></span><span>€160</span></div></a>
     <a class="card edit" href="https://www.sespalma.com/pages/lights-of-late-summer"><div class="im"><img src="img/e2_1-10_164746.jpg" alt="" loading="lazy"><div><span class="t">Lights of Late Summer</span><span class="s" data-en="READ THE EDITORIAL">LEER EL EDITORIAL</span></div></div><div class="meta"><span><b data-en="Editorial">Editorial</b><small data-en="Autumn 2026">Otoño 2026</small></span><span></span></div></a>
   </div>
 </section>
@@ -321,6 +323,14 @@ footer .brand p{color:var(--soft);max-width:34ch;margin:0}
     c.scrollIntoView({behavior:'smooth',block:'center'});
     c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600);
   }));
+
+  // pasar por un punto o por su prenda los ilumina a los dos
+  document.querySelectorAll('.dot').forEach(d=>{
+    const c=document.querySelector(d.getAttribute('href'));if(!c)return;
+    const on=()=>{d.classList.add('hot');c.classList.add('hot')},off=()=>{d.classList.remove('hot');c.classList.remove('hot')};
+    d.addEventListener('mouseenter',on);d.addEventListener('mouseleave',off);
+    c.addEventListener('mouseenter',on);c.addEventListener('mouseleave',off);
+  });
 
   // idioma
   const els=[...document.querySelectorAll('[data-en]')];
