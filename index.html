@@ -324,9 +324,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
 
   // cabecera fija al bajar
   const head=document.getElementById('top');
-  // al bajar, la barra se vuelve blanca y el logo y los márgenes crecen hasta un 50 %, al mismo ritmo
+  // al bajar, la barra se vuelve blanca y el logo y los márgenes crecen hasta un 25 %, al mismo ritmo
   let raf=0;const bar=document.querySelector('.bar');
-  const onScroll=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const t=Math.min(window.scrollY/(window.innerHeight*0.6),1);head.style.top=Math.max(0,bar.offsetHeight-window.scrollY)+'px';const bg=Math.min(1,t*1.8);head.style.setProperty('--b',bg.toFixed(3));head.classList.toggle('ink',bg>0.6);head.style.setProperty('--k',(1+0.5*t).toFixed(3));});};
+  const onScroll=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const t=Math.min(window.scrollY/(window.innerHeight*0.6),1);head.style.top=Math.max(0,bar.offsetHeight-window.scrollY)+'px';const bg=Math.min(1,t*1.8);head.style.setProperty('--b',bg.toFixed(3));head.classList.toggle('ink',bg>0.6);head.style.setProperty('--k',(1+0.25*t).toFixed(3));});};
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
   // menú del móvil
