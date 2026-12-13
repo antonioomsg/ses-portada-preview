@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FAFAF8;--tile:#EFEEEB;--ink:#141414;--soft:#77736C;--line:#E4E2DD;--linen:#ECE8DD;--pad:32px}
+:root{--bg:#FAFAF8;--tile:#EFEEEB;--ink:#141414;--soft:#67635C;--line:#E4E2DD;--linen:#ECE8DD;--pad:32px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.5 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -19,6 +19,7 @@ img{display:block;max-width:100%}
 .cap{font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 
 /* aviso */
+.bar .short{display:none}
 .bar{background:var(--ink);color:#EEE;text-align:center;font-size:11px;letter-spacing:.04em;padding:6px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* cabecera */
@@ -52,8 +53,8 @@ header.top .menu-btn{display:none}
 
 /* puntos */
 .dot{position:absolute;z-index:4;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:18px}
-.dot i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.28);transition:box-shadow .3s;flex:0 0 auto}
-.dot:hover i,.dot:focus-visible i,.dot.hot i{box-shadow:0 0 0 7px rgba(255,255,255,.34)}
+.dot i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.28),0 0 6px rgba(0,0,0,.35);transition:box-shadow .3s;flex:0 0 auto}
+.dot:hover i,.dot:focus-visible i,.dot.hot i{box-shadow:0 0 0 7px rgba(255,255,255,.34),0 0 6px rgba(0,0,0,.35)}
 .dot span{color:#fff;font-size:12px;letter-spacing:.02em;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
 .dot.l{flex-direction:row-reverse}
 .dot:hover span,.dot:focus-visible span,.dot.hot span{opacity:1}
@@ -61,10 +62,10 @@ header.top .menu-btn{display:none}
 
 /* fila de producto */
 .row{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-top:4px}
-.row.r3{grid-template-columns:repeat(3,1fr)}
+.row.r3{grid-template-columns:repeat(3,calc((100% - 12px)/4));justify-content:center}
 .card{position:relative;display:block}
-.card .im{aspect-ratio:3/4;background:var(--tile);overflow:hidden;position:relative}
-.card .im img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.card .im{aspect-ratio:7/10;background:var(--tile);overflow:hidden;position:relative}
+.card .im img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .card.hot .im,.card.flash .im{outline:1px solid var(--ink);outline-offset:-1px}
 .card .tag{position:absolute;left:16px;top:16px;font-weight:500;font-size:10px;letter-spacing:.08em}
 .card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px 44px;font-size:13px}
@@ -78,7 +79,7 @@ header.top .menu-btn{display:none}
 .lib .tags{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
 .lib .tags::-webkit-scrollbar{display:none}
 .lib .tags span{padding:0 0 2px;font-weight:500;font-size:11px;letter-spacing:.12em;white-space:nowrap;color:var(--soft)}
-.lib .tags span.on{color:var(--ink);border-bottom:1px solid var(--ink)}
+.lib .tags span.on{color:var(--ink)}
 .lib .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 16px}
 .lib article img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--tile)}
 .lib article .k{display:block;margin:16px 0 6px;font-weight:500;font-size:10px;letter-spacing:.16em;color:var(--soft)}
@@ -100,26 +101,30 @@ footer .brand p{color:var(--soft);max-width:34ch;margin:0;font-family:"EB Garamo
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* newsletter */
-.pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .4s}
-.pop.on{opacity:1;pointer-events:auto}
+.pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.pop.on{opacity:1;visibility:visible}
 .pop .box{position:relative;width:min(560px,92vw);max-height:86svh;overflow:hidden;color:#fff;text-align:center}
-.pop .box>img{position:absolute;inset:-24px;width:calc(100% + 48px);max-width:none;height:calc(100% + 48px);object-fit:cover;filter:blur(6px) brightness(.72)}
+.pop .box>img{position:absolute;inset:-24px;width:calc(100% + 48px);max-width:none;height:calc(100% + 48px);object-fit:cover;filter:blur(6px) brightness(.6)}
 .pop .in{position:relative;z-index:1;padding:56px clamp(24px,6vw,64px) 40px}
 .pop h3{margin:0 0 16px;font-weight:500;font-size:12px;letter-spacing:.3em}
 .pop .lead{margin:0 0 28px;font-family:"EB Garamond",serif;font-size:19px;line-height:1.4}
-.pop input[type=email]{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.8);border-radius:0;color:#fff;padding:12px 0;font:400 13px Jost,sans-serif;letter-spacing:.08em;outline:none}
+.pop input[type=email]{width:100%;text-align:center;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.8);border-radius:0;color:#fff;padding:12px 0;font:400 13px Jost,sans-serif;letter-spacing:.08em;outline:none}
 .pop input::placeholder{color:rgba(255,255,255,.75)}
-.pop .langs{display:flex;gap:10px;justify-content:center;margin:22px 0 26px;font-weight:500;font-size:11px;letter-spacing:.16em}
+.pop .langs{display:flex;gap:4px;align-items:center;justify-content:center;margin:22px 0 26px;font-weight:500;font-size:11px;letter-spacing:.16em}
 .pop .langs button{all:unset;cursor:pointer;opacity:.7;padding-bottom:2px}
 .pop .langs button[aria-pressed=true]{opacity:1;border-bottom:1px solid #fff}
 .pop .go{width:100%;background:transparent;border:1px solid #fff;color:#fff;font:500 11px Jost,sans-serif;letter-spacing:.24em;padding:14px;cursor:pointer}
 .pop .go:hover{background:#fff;color:var(--ink)}
-.pop .small{font-size:11px;margin:16px 0 0;opacity:.8}
+.pop .small{font-size:11px;margin:16px 0 0}
 .pop .x{all:unset;position:absolute;right:20px;top:18px;z-index:2;font-weight:500;font-size:10px;letter-spacing:.2em;color:#fff;cursor:pointer;padding:6px}
 .pop .ok{display:none;font-family:"EB Garamond",serif;font-size:22px;padding:20px 0}
 .pop.done form{display:none}.pop.done .ok{display:block}
 
 :focus-visible{outline:1px solid currentColor;outline-offset:3px}
+.pop .x,.pop .langs button,.drawer .lg button,.drawer .close{padding:14px 8px;min-height:44px;box-sizing:border-box}
+.pop .x{top:6px;right:8px}
+.drawer .close{top:8px;left:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 @media(max-width:860px){
   :root{--pad:20px}
@@ -139,7 +144,9 @@ footer .brand p{color:var(--soft);max-width:34ch;margin:0;font-family:"EB Garamo
   .duo figure{height:auto;aspect-ratio:4/5}
   .duo figcaption{bottom:18px}
   .duo figcaption .t{font-size:16px}
-  .dot span{display:none}
+  .dot span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .bar .long{display:none}
+  .bar .short{display:inline}
   .row,.row.r3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .row::-webkit-scrollbar{display:none}
   .row .card{flex:0 0 44vw;scroll-snap-align:start}
@@ -155,7 +162,7 @@ footer .brand p{color:var(--soft);max-width:34ch;margin:0;font-family:"EB Garamo
 </head>
 <body>
 
-<div class="bar" data-en="Preview of the new sespalma.com home. Products link to the live shop.">Vista previa de la nueva portada de sespalma.com. Las prendas enlazan a la tienda real.</div>
+<div class="bar"><span class="long" data-en="Preview of the new sespalma.com home. Products link to the live shop.">Vista previa de la nueva portada de sespalma.com. Las prendas enlazan a la tienda real.</span><span class="short" data-en="Preview of the new home">Vista previa de la nueva portada</span></div>
 
 <header class="top" id="top">
   <button class="menu-btn" type="button" id="menu-open" aria-label="Menú" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
@@ -204,10 +211,10 @@ footer .brand p{color:var(--soft);max-width:34ch;margin:0;font-family:"EB Garamo
     </figure>
   </div>
   <div class="row">
-    <a class="card" id="c1" href="https://www.sespalma.com/products/biel?variant=55264696762633"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_biel_arena.jpg" alt="Biel en arena" loading="lazy"></div><div class="meta"><span><b data-en="Biel overshirt">Sobrecamisa Biel</b><small>Arena</small></span><span>€235</span></div></a>
-    <a class="card" id="c2" href="https://www.sespalma.com/products/miquel?variant=45357033554185"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_miquel_pino.jpg" alt="Miquel en pino mediterráneo" loading="lazy"></div><div class="meta"><span><b data-en="Miquel shirt">Camisa Miquel</b><small>Pino Mediterraneo</small></span><span>€185</span></div></a>
-    <a class="card" id="c3" href="https://www.sespalma.com/products/llorenc?variant=44214317318409"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_llorenc_piedra.jpg" alt="Llorenç en piedra de Santanyí" loading="lazy" style="object-position:50% 70%"></div><div class="meta"><span><b data-en="Llorenç trousers">Pantalón Llorenç</b><small>Piedra de Santanyí</small></span><span>€215</span></div></a>
-    <a class="card" id="c4" href="https://www.sespalma.com/products/biel?variant=57002227007753"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_biel_nit.jpg" alt="Biel en azul noche" loading="lazy"><span class="tag" data-en="NEW">NOVEDAD</span></div><div class="meta"><span><b data-en="Biel overshirt">Sobrecamisa Biel</b><small>Nit</small></span><span>€235</span></div></a>
+    <a class="card" id="c1" href="https://www.sespalma.com/products/biel?variant=55264696762633"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_biel_arena.jpg" alt="Biel en arena" loading="lazy"></div><div class="meta"><span><b data-en="Biel overshirt">Sobrecamisa Biel</b><small>Arena</small></span><span data-en="€235">235 €</span></div></a>
+    <a class="card" id="c2" href="https://www.sespalma.com/products/miquel?variant=45357033554185"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_miquel_pino.jpg" alt="Miquel en pino mediterráneo" loading="lazy"></div><div class="meta"><span><b data-en="Miquel shirt">Camisa Miquel</b><small>Pino Mediterraneo</small></span><span data-en="€185">185 €</span></div></a>
+    <a class="card" id="c3" href="https://www.sespalma.com/products/llorenc?variant=44214317318409"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_llorenc_piedra.jpg" alt="Llorenç en piedra de Santanyí" loading="lazy"></div><div class="meta"><span><b data-en="Llorenç trousers">Pantalón Llorenç</b><small>Piedra de Santanyí</small></span><span data-en="€215">215 €</span></div></a>
+    <a class="card" id="c4" href="https://www.sespalma.com/products/biel?variant=57002227007753"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_biel_nit.jpg" alt="Biel en azul noche" loading="lazy"><span class="tag" data-en="NEW">NOVEDAD</span></div><div class="meta"><span><b data-en="Biel overshirt">Sobrecamisa Biel</b><small>Nit</small></span><span data-en="€235">235 €</span></div></a>
   </div>
 </section>
 
@@ -221,21 +228,21 @@ footer .brand p{color:var(--soft);max-width:34ch;margin:0;font-family:"EB Garamo
       <a class="dot" href="#c5" data-x="61" data-y="58"><i></i><span>Lucas · Cala</span></a>
       <a class="dot" href="#c6" data-x="31" data-y="69"><i></i><span>Joan · Pino Mediterraneo</span></a>
       <a class="dot l" href="#c7" data-x="60" data-y="67"><i></i><span>Salvador · Miramar</span></a>
-      <figcaption><span class="t" data-en="Swimwear">Bañadores</span></figcaption>
+      <figcaption><span class="t" data-en="Polos">Polos</span></figcaption>
     </figure>
     <figure>
       <div class="loading"><img src="img/ses_sun.png" alt=""></div>
       <img class="ph" src="img/e2_1-10_175330.jpg" alt="Hombre saliendo del mar sobre las rocas" loading="lazy">
       <a class="fill" href="https://www.sespalma.com/pages/lights-of-late-summer" tabindex="-1" aria-hidden="true"></a>
       <a class="dot" href="#c8" data-x="47" data-y="58"><i></i><span>Salvador · Bendinat Vermell</span></a>
-      <figcaption><span class="t">Bendinat Vermell</span></figcaption>
+      <figcaption><span class="t" data-en="Swimwear">Bañadores</span></figcaption>
     </figure>
   </div>
   <div class="row">
-    <a class="card" id="c5" href="https://www.sespalma.com/products/raul?variant=55264710230281"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_lucas_cala.jpg" alt="Lucas en cala" loading="lazy"></div><div class="meta"><span><b data-en="Lucas polo">Polo Lucas</b><small>Cala</small></span><span>€145</span></div></a>
-    <a class="card" id="c6" href="https://www.sespalma.com/products/joan?variant=55264716652809"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_joan_pino.jpg" alt="Joan en pino mediterráneo" loading="lazy" style="object-position:50% 45%"></div><div class="meta"><span><b data-en="Joan swim shorts">Bañador Joan</b><small>Pino Mediterraneo</small></span><span>€195</span></div></a>
-    <a class="card" id="c7" href="https://www.sespalma.com/products/salvador-miramar"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_salvador_miramar.jpg" alt="Salvador en Miramar" loading="lazy" style="object-position:50% 45%"></div><div class="meta"><span><b data-en="Salvador swim shorts">Bañador Salvador</b><small>Miramar</small></span><span>€195</span></div></a>
-    <a class="card" id="c8" href="https://www.sespalma.com/products/salvador-bendinat-vermell?variant=45406687166729"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_bendinat_vermell.jpg" alt="Salvador en Bendinat Vermell" loading="lazy" style="object-position:50% 45%"></div><div class="meta"><span><b data-en="Salvador swim shorts">Bañador Salvador</b><small>Bendinat Vermell</small></span><span>€195</span></div></a>
+    <a class="card" id="c5" href="https://www.sespalma.com/products/raul?variant=55264710230281"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_lucas_cala.jpg" alt="Lucas en cala" loading="lazy"></div><div class="meta"><span><b data-en="Lucas polo">Polo Lucas</b><small>Cala</small></span><span data-en="€145">145 €</span></div></a>
+    <a class="card" id="c6" href="https://www.sespalma.com/products/joan?variant=55264716652809"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_joan_pino.jpg" alt="Joan en pino mediterráneo" loading="lazy"></div><div class="meta"><span><b data-en="Joan swim shorts">Bañador Joan</b><small>Pino Mediterraneo</small></span><span data-en="€195">195 €</span></div></a>
+    <a class="card" id="c7" href="https://www.sespalma.com/products/salvador-miramar"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_salvador_miramar.jpg" alt="Salvador en Miramar" loading="lazy"></div><div class="meta"><span><b data-en="Salvador swim shorts">Bañador Salvador</b><small>Miramar</small></span><span data-en="€195">195 €</span></div></a>
+    <a class="card" id="c8" href="https://www.sespalma.com/products/salvador-bendinat-vermell?variant=45406687166729"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_bendinat_vermell.jpg" alt="Salvador en Bendinat Vermell" loading="lazy"></div><div class="meta"><span><b data-en="Salvador swim shorts">Bañador Salvador</b><small>Bendinat Vermell</small></span><span data-en="€195">195 €</span></div></a>
   </div>
 </section>
 
@@ -249,20 +256,20 @@ footer .brand p{color:var(--soft);max-width:34ch;margin:0;font-family:"EB Garamo
       <a class="fill" href="https://www.sespalma.com/pages/lights-of-late-summer" tabindex="-1" aria-hidden="true"></a>
       <a class="dot l" href="#c9" data-x="48" data-y="40"><i></i><span>Martí · Marès</span></a>
       <a class="dot l" href="#c10" data-x="47" data-y="88"><i></i><span>Llorenç · Marino</span></a>
-      <figcaption><span class="t" data-en="Shirts">Camisas</span></figcaption>
+      <figcaption><span class="t" data-en="Trousers">Pantalones</span></figcaption>
     </figure>
     <figure>
       <div class="loading"><img src="img/ses_sun.png" alt=""></div>
       <img class="ph" src="img/e2_1-10_164746.jpg" alt="Manos con madroños y una camisa de lino roja" loading="lazy" style="object-position:50% 25%">
       <a class="fill" href="https://www.sespalma.com/pages/lights-of-late-summer" tabindex="-1" aria-hidden="true"></a>
       <a class="dot" href="#c11" data-x="44" data-y="16"><i></i><span>Emilio · Vermell</span></a>
-      <figcaption><span class="t">Emilio Vermell</span></figcaption>
+      <figcaption><span class="t" data-en="Shirts">Camisas</span></figcaption>
     </figure>
   </div>
   <div class="row r3">
-    <a class="card" id="c9" href="https://www.sespalma.com/products/domingo-copia"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_marti_mares.jpg" alt="Martí en marès" loading="lazy"></div><div class="meta"><span><b data-en="Martí polo">Polo Martí</b><small>Marès</small></span><span>€150</span></div></a>
-    <a class="card" id="c10" href="https://www.sespalma.com/products/llorenc?variant=44214317351177"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_llorenc_marino.jpg" alt="Llorenç en marino" loading="lazy" style="object-position:50% 60%"></div><div class="meta"><span><b data-en="Llorenç trousers">Pantalón Llorenç</b><small>Marino</small></span><span>€215</span></div></a>
-    <a class="card" id="c11" href="https://www.sespalma.com/products/emilio?variant=45357027950857"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_emilio_vermell.jpg" alt="Emilio en vermell" loading="lazy"></div><div class="meta"><span><b data-en="Emilio shirt">Camisa Emilio</b><small>Vermell</small></span><span>€160</span></div></a>
+    <a class="card" id="c9" href="https://www.sespalma.com/products/domingo-copia"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_marti_mares.jpg" alt="Martí en marès" loading="lazy"></div><div class="meta"><span><b data-en="Martí polo">Polo Martí</b><small>Marès</small></span><span data-en="€150">150 €</span></div></a>
+    <a class="card" id="c10" href="https://www.sespalma.com/products/llorenc?variant=44214317351177"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_llorenc_marino.jpg" alt="Llorenç en marino" loading="lazy"></div><div class="meta"><span><b data-en="Llorenç trousers">Pantalón Llorenç</b><small>Marino</small></span><span data-en="€215">215 €</span></div></a>
+    <a class="card" id="c11" href="https://www.sespalma.com/products/emilio?variant=45357027950857"><div class="im"><div class="loading"><img src="img/ses_sun.png" alt=""></div><img src="img/g_emilio_vermell.jpg" alt="Emilio en vermell" loading="lazy"></div><div class="meta"><span><b data-en="Emilio shirt">Camisa Emilio</b><small>Vermell</small></span><span data-en="€160">160 €</span></div></a>
   </div>
 </section>
 
@@ -303,7 +310,7 @@ footer .brand p{color:var(--soft);max-width:34ch;margin:0;font-family:"EB Garamo
 </footer>
 <div class="legal"><span>© 2026 SES Palma</span><span data-en="Preview, not the live site">Vista previa, no es la web publicada</span></div>
 
-<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t">
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t" aria-hidden="true">
   <div class="box">
     <img src="img/e2_1-10_145714.jpg" alt="">
     <button class="x" type="button" id="pop-x" data-en="CLOSE">CERRAR</button>
@@ -311,7 +318,7 @@ footer .brand p{color:var(--soft);max-width:34ch;margin:0;font-family:"EB Garamo
       <h3 id="pop-t">NEWSLETTER</h3>
       <p class="lead ed" data-en="We write when something new comes out.">Te escribimos cuando sale algo nuevo.</p>
       <form id="pop-f">
-        <input type="email" id="pop-mail" required placeholder="Tu email" data-en-ph="Your email" autocomplete="email">
+        <input type="email" id="pop-mail" aria-label="Email" required placeholder="Tu email" data-en-ph="Your email" autocomplete="email">
         <div class="langs" role="group" aria-label="Idioma de los correos"><button type="button" data-nl="es" aria-pressed="true">ESPAÑOL</button><span aria-hidden="true">·</span><button type="button" data-nl="en" aria-pressed="false">ENGLISH</button></div>
         <button class="go" type="submit" data-en="SUBSCRIBE">SUSCRIBIRME</button>
         <p class="small"><span data-en="You can unsubscribe at any time.">Puedes darte de baja cuando quieras.</span> <a href="https://www.sespalma.com/policies/privacy-policy" style="text-decoration:underline" data-en="Privacy">Privacidad</a></p>
@@ -390,8 +397,10 @@ footer .brand p{color:var(--soft);max-width:34ch;margin:0;font-family:"EB Garamo
   // newsletter: a los 20 s o a mitad de página, una vez por sesión
   const pop=document.getElementById('pop');
   let seen=false;try{seen=sessionStorage.getItem('ses_pop')==='1'}catch(e){}
-  const show=()=>{if(seen||drawer.classList.contains('on'))return;seen=true;pop.classList.add('on');try{sessionStorage.setItem('ses_pop','1')}catch(e){}};
-  const hide=()=>pop.classList.remove('on');
+  let last=null;
+  const show=()=>{if(seen||drawer.classList.contains('on'))return;seen=true;last=document.activeElement;pop.classList.add('on');pop.removeAttribute('aria-hidden');setTimeout(()=>mail.focus({preventScroll:true}),50);try{sessionStorage.setItem('ses_pop','1')}catch(e){}};
+  const hide=()=>{if(!pop.classList.contains('on'))return;pop.classList.remove('on');pop.setAttribute('aria-hidden','true');if(last&&last.focus)last.focus({preventScroll:true})};
+  pop.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...pop.querySelectorAll('button,input,a[href]')].filter(x=>x.offsetParent);const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}});
   setTimeout(show,20000);
   window.addEventListener('scroll',()=>{if(window.scrollY>(document.body.scrollHeight-window.innerHeight)/2)show()},{passive:true});
   document.getElementById('pop-x').onclick=hide;
