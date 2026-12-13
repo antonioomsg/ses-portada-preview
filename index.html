@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>SES Palma · portada (vista previa)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F2EA;--linen:#ECE8DD;--ink:#1A1815;--soft:#6b6457;--line:#d6cfbf;--card:#E6E1D6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.serif{font-family:"Playfair Display",Georgia,serif;font-weight:400}
+
+/* aviso */
+.bar{background:var(--ink);color:#EEE8DC;text-align:center;font-size:12px;letter-spacing:.06em;padding:8px 16px}
+
+/* cabecera sobre la foto */
+header.top{position:absolute;left:0;right:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px max(3vw,16px);color:#fff}
+header.top nav{display:flex;gap:26px;font-size:12px;letter-spacing:.14em}
+header.top nav.r{justify-content:flex-end}
+header.top .logo{height:46px;filter:invert(1)}
+header.top button{all:unset;cursor:pointer;font-size:12px;letter-spacing:.14em}
+header.top button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+header.solid{position:fixed;top:0;background:rgba(245,242,234,.96);color:var(--ink);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+header.solid .logo{filter:none}
+.menu-btn{display:none}
+
+/* franjas */
+.duo{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.duo figure{margin:0;position:relative;aspect-ratio:1/1.08;overflow:hidden;background:var(--card)}
+.duo img.ph{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.duo figure:hover img.ph{transform:scale(1.02)}
+.duo figcaption{position:absolute;left:max(3vw,16px);bottom:28px;color:#fff;z-index:3;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.duo figcaption .t{font-family:"Playfair Display",serif;font-size:clamp(24px,2.6vw,36px);line-height:1.1;display:block}
+.duo figcaption .s{font-size:12px;letter-spacing:.16em;margin-top:8px;display:inline-block;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:2px}
+.duo figure::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(to top,rgba(20,16,12,.38),transparent);pointer-events:none}
+
+/* puntos */
+.dot{position:absolute;z-index:4;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px}
+.dot i{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:500;box-shadow:0 0 0 6px rgba(255,255,255,.28);transition:box-shadow .2s}
+.dot:hover i,.dot:focus-visible i{box-shadow:0 0 0 9px rgba(255,255,255,.35)}
+.dot span{background:rgba(245,242,234,.96);color:var(--ink);font-size:12px;padding:5px 10px;white-space:nowrap;opacity:0;transform:translateX(-4px);transition:.2s;pointer-events:none}
+.dot.l{flex-direction:row-reverse}
+.dot.l span{transform:translateX(4px)}
+.dot:hover span,.dot:focus-visible span{opacity:1;transform:none}
+
+/* fila de producto */
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:2px 0 0;background:var(--bg)}
+.card{position:relative;background:var(--bg);display:block}
+.card .im{aspect-ratio:3/4;background:var(--card);overflow:hidden;position:relative}
+.card .im img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .8s ease}
+.card:hover .im img{transform:scale(1.03)}
+.card .n{position:absolute;left:12px;top:12px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:10.5px;font-weight:500}
+.card .tag{position:absolute;right:12px;top:14px;font-size:10.5px;letter-spacing:.14em}
+.card .meta{display:flex;justify-content:space-between;gap:10px;padding:12px max(1.2vw,12px) 26px}
+.card .meta b{font-weight:400;display:block}
+.card .meta small{color:var(--soft);font-size:12.5px}
+.card.flash .im{outline:2px solid var(--ink);outline-offset:-2px}
+.card.edit .im{display:grid;place-items:end start;padding:22px;background:#1A1815;color:#EEE8DC}
+.card.edit .im img{position:absolute;inset:0;opacity:.55}
+.card.edit .im div{position:relative}
+.card.edit .t{font-family:"Playfair Display",serif;font-size:clamp(22px,2vw,30px);line-height:1.1;display:block;margin-bottom:10px}
+.card.edit .s{font-size:12px;letter-spacing:.16em;border-bottom:1px solid #EEE8DC;padding-bottom:2px}
+
+/* pausa */
+.quote{position:relative;min-height:min(80svh,760px);display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden}
+.quote img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.quote::after{content:"";position:absolute;inset:0;background:rgba(20,16,12,.3)}
+.quote blockquote{position:relative;z-index:1;margin:0;padding:0 max(5vw,16px);font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(28px,4.4vw,58px);line-height:1.15;max-width:18ch}
+
+/* biblioteca */
+.lib{padding:clamp(56px,8vw,120px) max(3vw,16px)}
+.lib .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.lib h2{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(34px,4vw,56px);margin:0;line-height:1.05}
+.lib .tags{display:flex;gap:8px;flex-wrap:wrap}
+.lib .tags span{border:1px solid var(--ink);padding:7px 14px;font-size:11px;letter-spacing:.12em}
+.lib .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.lib article img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.lib article .k{font-size:11px;letter-spacing:.18em;margin:16px 0 8px;display:block}
+.lib article h3{font-family:"Playfair Display",serif;font-weight:400;font-size:24px;margin:0 0 6px;line-height:1.15}
+.lib article p{margin:0;color:var(--soft);font-size:14.5px;max-width:40ch}
+
+/* pie */
+footer{background:var(--linen);padding:56px max(3vw,16px) 40px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;font-size:13.5px}
+footer h4{font-size:11px;letter-spacing:.18em;font-weight:500;margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;line-height:2}
+footer .brand img{height:44px;margin-bottom:16px}
+footer .brand p{color:var(--soft);max-width:34ch;margin:0}
+.legal{background:var(--linen);border-top:1px solid var(--line);padding:16px max(3vw,16px);font-size:12px;color:var(--soft);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* sol que gira */
+.loading{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:var(--card);transition:opacity .5s}
+.loading img{width:40px;height:40px;animation:spin 9s linear infinite;opacity:.85}
+.loaded .loading{opacity:0;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* newsletter */
+.pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(20,16,12,.35);opacity:0;pointer-events:none;transition:opacity .4s}
+.pop.on{opacity:1;pointer-events:auto}
+.pop .box{position:relative;width:min(620px,100%);overflow:hidden;color:#fff;text-align:center}
+.pop .box>img{position:absolute;inset:-40px;width:calc(100% + 80px);max-width:none;height:calc(100% + 80px);object-fit:cover;filter:blur(18px) saturate(.9)}
+.pop .box::after{content:"";position:absolute;inset:0;background:rgba(40,34,28,.24)}
+.pop .in{position:relative;z-index:1;padding:48px clamp(20px,5vw,56px) 36px}
+.pop h3{margin:0 0 14px;font-weight:400;letter-spacing:.34em;font-size:16px}
+.pop .lead{font-size:16px;margin:0 0 22px}
+.pop input[type=email]{width:100%;font:inherit;font-size:16px;padding:14px;border:0;background:rgba(245,242,234,.94);color:var(--ink)}
+.pop .langs{display:flex;gap:26px;margin:18px 0;font-size:12px;letter-spacing:.16em;justify-content:flex-start}
+.pop .langs label{display:flex;align-items:center;gap:9px;cursor:pointer}
+.pop .langs input{width:16px;height:16px;accent-color:#d9c7a4}
+.pop .go{width:100%;border:0;background:#d9c7a4;color:var(--ink);font:inherit;font-size:12px;letter-spacing:.34em;padding:15px;cursor:pointer}
+.pop .small{font-size:12px;margin:16px 0 0;opacity:.9}
+.pop .x{position:absolute;right:12px;top:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:18px;cursor:pointer;color:var(--ink)}
+.pop .ok{display:none;font-family:"Playfair Display",serif;font-style:italic;font-size:22px;padding:20px 0}
+.pop.done form{display:none}.pop.done .ok{display:block}
+
+@media(max-width:860px){
+  header.top{grid-template-columns:auto 1fr auto}
+  header.top nav.l{display:none}
+  header.top .logo-w{order:-1}
+  header.top nav.r a:not(.cart){display:none}
+  .row{grid-template-columns:repeat(2,1fr)}
+  .lib .grid{grid-template-columns:1fr 1fr}
+  footer{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .duo{grid-template-columns:1fr}
+  .duo figure{aspect-ratio:4/5}
+  .dot span{display:none}
+  .lib .grid{grid-template-columns:1fr}
+  .pop{place-items:end center;padding:0}
+  .pop .box{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.loading img{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="bar" data-en="Preview of the new sespalma.com home. Products link to the live shop.">Vista previa de la nueva portada de sespalma.com. Las prendas enlazan a la tienda real.</div>
+
+<header class="top" id="top">
+  <nav class="l">
+    <a href="https://www.sespalma.com/collections/all" data-en="SHOP">TIENDA</a>
+    <a href="https://www.sespalma.com/pages/lights-of-late-summer">EDITORIAL</a>
+    <a href="#biblioteca" data-en="LIBRARY">BIBLIOTECA</a>
+  </nav>
+  <a class="logo-w" href="#"><img class="logo" src="img/ses_palma.png" alt="SES Palma"></a>
+  <nav class="r">
+    <button type="button" id="es" aria-pressed="true">ES</button>
+    <button type="button" id="en" aria-pressed="false">EN</button>
+    <a href="https://www.sespalma.com/account" data-en="ACCOUNT">CUENTA</a>
+    <a class="cart" href="https://www.sespalma.com/cart" data-en="BAG">CESTA</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- Franja 1 -->
+<section class="band" data-band>
+  <div class="duo">
+    <figure>
+      <div class="loading"><img src="img/ses_sun.png" alt=""></div>
+      <img class="ph" src="img/asp_story_alt.jpg" alt="Dos hombres con camisas de lino contra una pared de piedra" style="object-position:50% 50%">
+      <a class="dot" href="#c1" style="left:22%;top:60%"><i>1</i><span>Biel · Arena</span></a>
+      <a class="dot l" href="#c2" style="left:73%;top:55%"><i>2</i><span>Miquel · Pino Mediterraneo</span></a>
+      <a class="dot l" href="#c3" style="left:72%;top:91%"><i>3</i><span>Llorenç · Piedra de Santanyí</span></a>
+      <figcaption><span class="t" data-en="Linen, in the shade">Lino, a la sombra</span><span class="s" data-en="SHOP LINEN">VER LINO</span></figcaption>
+    </figure>
+    <figure>
+      <div class="loading"><img src="img/ses_sun.png" alt=""></div>
+      <img class="ph" src="img/e2_3-10_183103.jpg" alt="Hombre con sobrecamisa azul noche en un jardín" style="object-position:50% 40%">
+      <a class="dot l" href="#c4" style="left:58%;top:60%"><i>4</i><span>Biel · Nit</span></a>
+      <figcaption><span class="t">Lights of Late Summer</span><span class="s" data-en="READ THE EDITORIAL">LEER EL EDITORIAL</span></figcaption>
+    </figure>
+  </div>
+  <div class="row">
+    <a class="card" id="c1" href="https://www.sespalma.com/products/biel?variant=55264696762633"><div class="im"><img src="img/p_biel_arena.jpg" alt="Biel en arena" loading="lazy"><span class="n">1</span></div><div class="meta"><span><b>Biel</b><small>Arena</small></span><span>€235</span></div></a>
+    <a class="card" id="c2" href="https://www.sespalma.com/products/miquel?variant=45357033554185"><div class="im"><img src="img/p_miquel_pino.jpg" alt="Miquel en pino mediterráneo" loading="lazy"><span class="n">2</span></div><div class="meta"><span><b>Miquel</b><small>Pino Mediterraneo</small></span><span>€185</span></div></a>
+    <a class="card" id="c3" href="https://www.sespalma.com/products/llorenc?variant=44214317318409"><div class="im"><img src="img/p_llorenc_piedra.jpg" alt="Llorenç en piedra de Santanyí" loading="lazy" style="object-position:50% 70%"><span class="n">3</span></div><div class="meta"><span><b>Llorenç</b><small>Piedra de Santanyí</small></span><span>€215</span></div></a>
+    <a class="card" id="c4" href="https://www.sespalma.com/products/biel?variant=57002227007753"><div class="im"><img src="img/p_biel_nit.jpg" alt="Biel en azul noche" loading="lazy"><span class="n">4</span><span class="tag" data-en="NEW">NOVEDAD</span></div><div class="meta"><span><b>Biel</b><small>Nit</small></span><span>€235</span></div></a>
+  </div>
+</section>
+
+<!-- Franja 2 -->
+<section class="band" data-band>
+  <div class="duo">
+    <figure>
+      <div class="loading"><img src="img/ses_sun.png" alt=""></div>
+      <img class="ph" src="img/e2_3-10_135726.jpg" alt="Dos amigos en un muelle junto a las barcas" loading="lazy">
+      <a class="dot" href="#c5" style="left:62%;top:58%"><i>5</i><span>Lucas · Cala</span></a>
+      <a class="dot" href="#c6" style="left:40%;top:72%"><i>6</i><span>Joan · Pino Mediterraneo</span></a>
+      <a class="dot l" href="#c7" style="left:61%;top:74%"><i>7</i><span>Salvador · Miramar</span></a>
+      <figcaption><span class="t" data-en="From the harbour">Desde el puerto</span><span class="s" data-en="SHOP SWIM">VER BAÑADORES</span></figcaption>
+    </figure>
+    <figure>
+      <div class="loading"><img src="img/ses_sun.png" alt=""></div>
+      <img class="ph" src="img/e2_1-10_175330.jpg" alt="Hombre saliendo del mar sobre las rocas" loading="lazy">
+      <a class="dot" href="#c8" style="left:47%;top:58%"><i>8</i><span>Salvador · Bendinat Vermell</span></a>
+      <figcaption><span class="t" data-en="The last swim">El último baño</span><span class="s" data-en="SHOP SWIM">VER BAÑADORES</span></figcaption>
+    </figure>
+  </div>
+  <div class="row">
+    <a class="card" id="c5" href="https://www.sespalma.com/products/raul?variant=55264710230281"><div class="im"><img src="img/p_lucas_cala.jpg" alt="Lucas en cala" loading="lazy"><span class="n">5</span></div><div class="meta"><span><b>Lucas</b><small>Cala</small></span><span>€145</span></div></a>
+    <a class="card" id="c6" href="https://www.sespalma.com/products/joan?variant=55264716652809"><div class="im"><img src="img/p_joan_pino.jpg" alt="Joan en pino mediterráneo" loading="lazy" style="object-position:50% 45%"><span class="n">6</span></div><div class="meta"><span><b>Joan</b><small>Pino Mediterraneo</small></span><span>€195</span></div></a>
+    <a class="card" id="c7" href="https://www.sespalma.com/products/salvador-miramar"><div class="im"><img src="img/p_salvador_miramar.jpg" alt="Salvador en Miramar" loading="lazy" style="object-position:50% 45%"><span class="n">7</span></div><div class="meta"><span><b>Salvador</b><small>Miramar</small></span><span>€195</span></div></a>
+    <a class="card" id="c8" href="https://www.sespalma.com/products/salvador-bendinat-vermell?variant=45406687166729"><div class="im"><img src="img/p_bendinat_vermell.jpg" alt="Salvador en Bendinat Vermell" loading="lazy" style="object-position:50% 45%"><span class="n">8</span></div><div class="meta"><span><b>Salvador</b><small>Bendinat Vermell</small></span><span>€195</span></div></a>
+  </div>
+</section>
+
+<section class="quote">
+  <img src="img/asp_closing.jpg" alt="Deià desde la montaña, con el mar al fondo" loading="lazy">
+  <blockquote>You always return to the places where you loved life.</blockquote>
+</section>
+
+<!-- Franja 3 -->
+<section class="band" data-band>
+  <div class="duo">
+    <figure>
+      <div class="loading"><img src="img/ses_sun.png" alt=""></div>
+      <img class="ph" src="img/e2_1-10_145714.jpg" alt="Hombre con camisa blanca en una calle de piedra" loading="lazy" style="object-position:50% 45%">
+      <a class="dot l" href="#c9" style="left:48%;top:40%"><i>9</i><span>Martí · Marès</span></a>
+      <a class="dot l" href="#c10" style="left:47%;top:88%"><i>10</i><span>Llorenç · Marino</span></a>
+      <figcaption><span class="t" data-en="Palma, late afternoon">Palma, por la tarde</span><span class="s" data-en="SHOP">VER</span></figcaption>
+    </figure>
+    <figure>
+      <div class="loading"><img src="img/ses_sun.png" alt=""></div>
+      <img class="ph" src="img/e2_1-10_164746.jpg" alt="Manos con madroños y una camisa de lino roja" loading="lazy" style="object-position:50% 25%">
+      <a class="dot" href="#c11" style="left:44%;top:16%"><i>11</i><span>Emilio · Vermell</span></a>
+      <figcaption><span class="t" data-en="Strawberry trees">Madroños</span><span class="s" data-en="SHOP">VER</span></figcaption>
+    </figure>
+  </div>
+  <div class="row">
+    <a class="card" id="c9" href="https://www.sespalma.com/products/domingo-copia"><div class="im"><img src="img/p_marti_mares.jpg" alt="Martí en marès" loading="lazy"><span class="n">9</span></div><div class="meta"><span><b>Martí</b><small>Marès</small></span><span>€150</span></div></a>
+    <a class="card" id="c10" href="https://www.sespalma.com/products/llorenc?variant=44214317351177"><div class="im"><img src="img/p_llorenc_marino.jpg" alt="Llorenç en marino" loading="lazy" style="object-position:50% 60%"><span class="n">10</span></div><div class="meta"><span><b>Llorenç</b><small>Marino</small></span><span>€215</span></div></a>
+    <a class="card" id="c11" href="https://www.sespalma.com/products/emilio?variant=45357027950857"><div class="im"><img src="img/p_emilio_vermell.jpg" alt="Emilio en vermell" loading="lazy"><span class="n">11</span></div><div class="meta"><span><b>Emilio</b><small>Vermell</small></span><span>€160</span></div></a>
+    <a class="card edit" href="https://www.sespalma.com/pages/lights-of-late-summer"><div class="im"><img src="img/e2_1-10_164746.jpg" alt="" loading="lazy"><div><span class="t">Lights of Late Summer</span><span class="s" data-en="READ THE EDITORIAL">LEER EL EDITORIAL</span></div></div><div class="meta"><span><b data-en="Editorial">Editorial</b><small data-en="Autumn 2026">Otoño 2026</small></span><span></span></div></a>
+  </div>
+</section>
+
+<section class="lib" id="biblioteca">
+  <div class="head">
+    <h2 data-en="The Library">La Biblioteca</h2>
+    <div class="tags"><span data-en="THE ISLAND">LA ISLA</span><span data-en="BOOKS">LIBROS</span><span data-en="MUSIC">MÚSICA</span><span data-en="CRAFTS">OFICIOS</span><span>LOOKS</span><span data-en="FABRICS">TEJIDOS</span></div>
+  </div>
+  <div class="grid">
+    <article>
+      <img src="img/asp_customer.jpg" alt="Hombre leyendo en una terraza de piedra" loading="lazy">
+      <span class="k" data-en="BOOKS">LIBROS</span>
+      <h3 data-en="The book you would give">El libro que regalarías</h3>
+      <p data-en="Friends of SES choose one book. From George Sand's winter in Mallorca to Graves in Deià.">Amigos de SES eligen un libro. De Un invierno en Mallorca a Robert Graves en Deià.</p>
+    </article>
+    <article>
+      <img src="img/toni_nadal_sea.jpg" alt="Familia con un perro a la orilla del mar" loading="lazy">
+      <span class="k" data-en="THE ISLAND">LA ISLA</span>
+      <h3 data-en="A day in Deià">Un día en Deià</h3>
+      <p data-en="Where we go, when to go and what to wear. What the guides leave out.">Adónde vamos, a qué hora y qué ponerse. Lo que no sale en las guías.</p>
+    </article>
+    <article>
+      <img src="img/asp_story.jpg" alt="Dos personas en un descapotable" loading="lazy">
+      <span class="k" data-en="MUSIC">MÚSICA</span>
+      <h3 data-en="The SES playlist">La lista de SES</h3>
+      <p data-en="The songs of the summer, chosen by us and our friends.">Las canciones del verano, elegidas entre nosotros y los amigos.</p>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="brand"><img src="img/ses_palma.png" alt="SES Palma"><p data-en="Made for the Mediterranean. Palma de Mallorca.">Hecho para el Mediterráneo. Palma de Mallorca.</p></div>
+  <div><h4 data-en="SHOP">TIENDA</h4><ul><li data-en="Shirts">Camisas</li><li data-en="Trousers">Pantalones</li><li data-en="Swimwear">Bañadores</li><li data-en="Polos">Polos</li></ul></div>
+  <div><h4 data-en="READ">LEER</h4><ul><li>Lights of Late Summer</li><li data-en="The Library">La Biblioteca</li><li data-en="About us">Nosotros</li></ul></div>
+  <div><h4 data-en="HELP">AYUDA</h4><ul><li data-en="Shipping and returns">Envíos y devoluciones</li><li data-en="Size guide">Guía de tallas</li><li>contact@sespalma.com</li></ul></div>
+</footer>
+<div class="legal"><span>© 2026 SES Palma</span><span data-en="Preview, not the live site">Vista previa, no es la web publicada</span></div>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t">
+  <div class="box">
+    <img src="img/asp_cover.jpg" alt="">
+    <button class="x" type="button" id="pop-x" aria-label="Cerrar">×</button>
+    <div class="in">
+      <h3 id="pop-t">NEWSLETTER</h3>
+      <p class="lead" data-en="New from SES and from the island, before anyone else.">Lo nuevo de SES y de la isla, antes que nadie.</p>
+      <form id="pop-f">
+        <input type="email" id="pop-mail" required placeholder="TU EMAIL" data-en-ph="YOUR EMAIL" autocomplete="email">
+        <div class="langs">
+          <label><input type="radio" name="lang" value="es" checked> ESPAÑOL</label>
+          <label><input type="radio" name="lang" value="en"> ENGLISH</label>
+        </div>
+        <button class="go" type="submit" data-en="SUBSCRIBE">SUSCRIBIRME</button>
+        <p class="small" data-en="Preview: nothing is saved.">Vista previa: no se guarda nada.</p>
+      </form>
+      <p class="ok" data-en="Thank you. See you on the island.">Gracias. Nos vemos en la isla.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  // sol: cada foto muestra el sol hasta que carga
+  document.querySelectorAll('.duo figure').forEach(fig=>{
+    const img=fig.querySelector('img.ph');
+    const done=()=>setTimeout(()=>fig.classList.add('loaded'),350);
+    if(img.complete&&img.naturalWidth)done();else{img.addEventListener('load',done);img.addEventListener('error',done);}
+  });
+
+  // cabecera fija al bajar
+  const head=document.getElementById('top');
+  const onScroll=()=>head.classList.toggle('solid',window.scrollY>window.innerHeight*0.6);
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // punto -> resalta su prenda
+  document.querySelectorAll('.dot').forEach(d=>d.addEventListener('click',e=>{
+    e.preventDefault();
+    const c=document.querySelector(d.getAttribute('href'));
+    if(!c)return;
+    c.scrollIntoView({behavior:'smooth',block:'center'});
+    c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600);
+  }));
+
+  // idioma
+  const els=[...document.querySelectorAll('[data-en]')];
+  els.forEach(el=>el.dataset.es=el.textContent);
+  const mail=document.getElementById('pop-mail');
+  const setLang=l=>{
+    els.forEach(el=>el.textContent=l==='en'?el.dataset.en:el.dataset.es);
+    mail.placeholder=l==='en'?mail.dataset.enPh:'TU EMAIL';
+    document.documentElement.lang=l;
+    document.getElementById('es').setAttribute('aria-pressed',l==='es');
+    document.getElementById('en').setAttribute('aria-pressed',l==='en');
+    const r=document.querySelector('input[name=lang][value='+l+']');if(r)r.checked=true;
+  };
+  document.getElementById('es').onclick=()=>setLang('es');
+  document.getElementById('en').onclick=()=>setLang('en');
+
+  // newsletter: tras 8 s o al bajar un tercio, una vez
+  const pop=document.getElementById('pop');
+  let seen=false;try{seen=sessionStorage.getItem('ses_pop')==='1'}catch(e){}
+  const show=()=>{if(seen)return;seen=true;pop.classList.add('on');try{sessionStorage.setItem('ses_pop','1')}catch(e){}};
+  const hide=()=>pop.classList.remove('on');
+  setTimeout(show,8000);
+  window.addEventListener('scroll',()=>{if(window.scrollY>document.body.scrollHeight/3)show()},{passive:true});
+  document.getElementById('pop-x').onclick=hide;
+  pop.addEventListener('click',e=>{if(e.target===pop)hide()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+  document.getElementById('pop-f').addEventListener('submit',e=>{e.preventDefault();pop.classList.add('done');setTimeout(hide,2200)});
+}
+</script>
+</body>
+</html>
