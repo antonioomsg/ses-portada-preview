@@ -92,6 +92,36 @@ header.top .menu-btn{display:none}
 .duo figcaption small{display:block;font-size:15px;opacity:.9;margin-top:2px}
 .cta{padding:12px 0 6px}
 
+
+/* nuestros planes */
+.lib .head{align-items:flex-end}
+.lib .sub{margin:0;font-family:Mercury,Georgia,serif;font-style:italic;font-size:16px;color:var(--soft)}
+.lib .grid.g5{grid-template-columns:repeat(5,1fr);gap:4px 12px}
+.plan{display:block}
+.plan img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--tile);transition:opacity .4s}
+@media(hover:hover){.plan:hover img{opacity:.88}}
+.plan .k{display:block;margin:14px 0 6px;color:var(--soft)}
+.plan h3{margin:14px 0 4px;font-weight:400;font-size:19px}
+.plan p{margin:0 0 24px;font-family:Mercury,Georgia,serif;font-size:15px;line-height:1.45;color:var(--soft)}
+@media(max-width:860px){.lib .grid.g5{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px}.lib .grid.g5::-webkit-scrollbar{display:none}.plan{flex:0 0 58vw;scroll-snap-align:start}}
+
+
+/* carrusel de portada */
+.hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;z-index:1}
+.hero .slide.on{opacity:1;z-index:2}
+.hero .slide img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pd);transform:scale(1.04);transition:transform 7s ease-out}
+.hero .slide.on img.ph{transform:none}
+.hero .slide::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.32),transparent);pointer-events:none}
+.hero .hero-t{z-index:3}
+.hero h2{margin:0 0 14px;font-weight:400;font-size:clamp(24px,2.1vw,32px);line-height:1.1}
+.hero .it{font-style:italic}
+.dots{position:absolute;right:var(--pad);bottom:clamp(44px,7vh,76px);z-index:5;display:flex;gap:10px}
+.dots .dot{all:unset;cursor:pointer;padding:12px 0;width:36px}
+.dots .dot i{display:block;height:1px;background:rgba(255,255,255,.45);position:relative;overflow:hidden}
+.dots .dot i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.dots .dot.on i::after{transform:scaleX(1);transition:transform var(--dur,6s) linear}
+.hero::after{display:none}
+
 /* puntos */
 
 /* fila de producto */
@@ -157,9 +187,9 @@ footer .brand p{color:var(--soft);max-width:34ch;margin:0;font-family:Mercury,Ge
 
 
 /* tipografías oficiales (Identity Guidelines SS23): Mercury Text G1 para titulares y texto; Univers Bold Extended para las etiquetas en mayúsculas */
-.bar,.legal,header.top nav a,header.top nav button,header.top button,.cap,.cta,.lib .tags span,.lib article .k,footer h4,.card .tag,.drawer a,.drawer .lg button,.drawer .close,.pop h3,.pop .go,.pop .x,.pop .langs{font-family:Univers,"Helvetica Neue",Arial,sans-serif;font-weight:700;text-transform:uppercase}
+.bar,.legal,header.top nav a,header.top nav button,header.top button,.cap,.cta,.lib .tags span,.lib article .k,.plan .k,footer h4,.card .tag,.drawer a,.drawer .lg button,.drawer .close,.pop h3,.pop .go,.pop .x,.pop .langs{font-family:Univers,"Helvetica Neue",Arial,sans-serif;font-weight:700;text-transform:uppercase}
 header.top nav a,header.top nav button,header.top button,.cap,.cta,.lib .tags span,.pop .x,.pop .langs{font-size:10px;letter-spacing:.14em}
-.lib article .k,footer h4,.card .tag{font-size:9.5px;letter-spacing:.14em}
+.lib article .k,.plan .k,footer h4,.card .tag{font-size:9.5px;letter-spacing:.14em}
 .drawer a{font-size:11px}
 .bar{font-size:9px;letter-spacing:.1em}
 .legal{font-size:9px;letter-spacing:.08em}
@@ -191,7 +221,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
 }
 @media(max-width:600px){
   .duo,.duo.a57,.duo.a75{grid-template-columns:1fr}
-  .hero img.ph{object-position:24% 50%}
+  .hero .slide img.ph{object-position:var(--pm)}
   .hero h1{font-size:24px}
   .wide figure{height:auto;aspect-ratio:3/4}
   .wide-t h2{font-size:24px;padding:0 20px}
@@ -228,7 +258,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
   <nav class="l">
     <a href="https://www.sespalma.com/collections/all" data-en="SHOP">TIENDA</a>
     <a href="https://www.sespalma.com/pages/lights-of-late-summer">EDITORIAL</a>
-    <a href="#biblioteca" data-en="LIBRARY">BIBLIOTECA</a>
+    <a href="#planes" data-en="PLANS">PLANES</a>
   </nav>
   <a class="logo-w" href="#"><img class="logo" src="img/ses_palma.png" alt="SES Palma"></a>
   <nav class="r">
@@ -242,7 +272,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
   <button class="close" type="button" id="menu-close" data-en="CLOSE">CERRAR</button>
   <a href="https://www.sespalma.com/collections/all" data-en="SHOP">TIENDA</a>
   <a href="https://www.sespalma.com/pages/lights-of-late-summer">EDITORIAL</a>
-  <a href="#biblioteca" data-en="LIBRARY">BIBLIOTECA</a>
+  <a href="#planes" data-en="PLANS">PLANES</a>
   <a href="https://www.sespalma.com/account" data-en="ACCOUNT">CUENTA</a>
   <div class="lg"><button type="button" data-lang="es" aria-pressed="true">ESPAÑOL</button><button type="button" data-lang="en" aria-pressed="false">ENGLISH</button></div>
 </div>
@@ -250,13 +280,30 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
 <main>
 
 <!-- Portada -->
-<section class="hero">
+<section class="hero" aria-roledescription="carrusel" aria-label="Portada">
   <div class="loading"><img src="img/ses_sun.png" alt=""></div>
-  <img class="ph" src="img/asp_story_alt.jpg" alt="Dos hombres con camisas de lino contra una pared de piedra">
-  <div class="hero-t">
-    <h1 class="ed" data-en="Linen">Lino</h1>
-    <a class="cta" href="https://www.sespalma.com/collections/all" data-en="SHOP THE COLLECTION">VER LA COLECCIÓN</a>
+  <div class="slide on" aria-hidden="false" style="--pd:50% 45%;--pm:24% 50%">
+    <img class="ph" src="img/asp_story_alt.jpg" alt="Dos hombres con camisas de lino contra una pared de piedra">
+    <div class="hero-t">
+      <h1 class="ed" data-en="Linen">Lino</h1>
+      <a class="cta" href="https://www.sespalma.com/collections/all" data-en="SHOP THE COLLECTION">VER LA COLECCIÓN</a>
+    </div>
   </div>
+  <div class="slide" aria-hidden="true" style="--pd:50% 35%;--pm:50% 35%">
+    <img class="ph" src="img/e2_marti_calida.jpg" alt="Hombre con polo Martí blanco en una calle de piedra" loading="lazy">
+    <div class="hero-t">
+      <h2 class="ed" data-en="Martí polo, Marès">Polo Martí, Marès</h2>
+      <a class="cta" href="https://www.sespalma.com/products/domingo-copia" data-en="SEE THE PIECE" tabindex="-1">VER LA PRENDA</a>
+    </div>
+  </div>
+  <div class="slide" aria-hidden="true" style="--pd:50% 38%;--pm:55% 40%">
+    <img class="ph" src="img/e2_3-10_183103.jpg" alt="Hombre con sobrecamisa azul noche en un jardín" loading="lazy">
+    <div class="hero-t">
+      <h2 class="ed it">Lights of Late Summer</h2>
+      <a class="cta" href="https://www.sespalma.com/pages/lights-of-late-summer" data-en="SEE THE EDITORIAL" tabindex="-1">VER EL EDITORIAL</a>
+    </div>
+  </div>
+  <div class="dots"><button type="button" class="dot on" aria-label="Foto 1"><i></i></button><button type="button" class="dot" aria-label="Foto 2"><i></i></button><button type="button" class="dot" aria-label="Foto 3"><i></i></button></div>
 </section>
 
 <section class="band" data-band>
@@ -292,45 +339,37 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
   </div>
 </section>
 
-<!-- Editorial -->
-<section class="wide">
-  <figure>
-    <div class="loading"><img src="img/ses_sun.png" alt=""></div>
-    <img class="ph" src="img/e2_3-10_183103.jpg" alt="Hombre con sobrecamisa azul noche en un jardín" loading="lazy" style="object-position:50% 38%">
-    <a class="fill" href="https://www.sespalma.com/pages/lights-of-late-summer" tabindex="-1" aria-hidden="true"></a>
-    <div class="wide-t">
-      <span class="cap">Editorial</span>
-      <h2 class="ed">Lights of Late Summer</h2>
-      <a class="cta" href="https://www.sespalma.com/pages/lights-of-late-summer" data-en="SEE THE EDITORIAL">VER EL EDITORIAL</a>
-    </div>
-    <a class="shop" href="https://www.sespalma.com/products/biel?variant=57002227007753"><span data-en="Biel overshirt, Nit">Sobrecamisa Biel, Nit</span> · <span data-en="€235">235 €</span></a>
-  </figure>
-</section>
-
-<section class="lib" id="biblioteca">
+<section class="lib" id="planes">
   <div class="head">
-    <h2 data-en="The Library">La Biblioteca</h2>
-    <div class="tags"><span class="on" data-en="THE ISLAND">LA ISLA</span><span data-en="BOOKS">LIBROS</span><span data-en="MUSIC">MÚSICA</span></div>
+    <h2 data-en="Our plans">Nuestros planes</h2>
+    <p class="sub" data-en="What we do in summer in Mallorca.">Lo que hacemos en verano en Mallorca.</p>
   </div>
-  <div class="grid">
-    <article>
-      <img src="img/lib_libros.jpg" alt="Hombre leyendo en una terraza de piedra" loading="lazy">
-      <span class="k" data-en="BOOKS">LIBROS</span>
-      <h3 data-en="Books">Libros</h3>
-      <p data-en="What we are reading this winter.">Lo que estamos leyendo este invierno.</p>
-    </article>
-    <article>
-      <img src="img/lib_isla.jpg" alt="Vista de Deià y el mar desde la montaña" loading="lazy">
-      <span class="k" data-en="THE ISLAND">LA ISLA</span>
-      <h3>Deià</h3>
-      <p data-en="Where to eat, where to swim and at what time.">Dónde comer, dónde bañarse y a qué hora.</p>
-    </article>
-    <article>
-      <img src="img/lib_musica.jpg" alt="Dos personas en un descapotable" loading="lazy">
-      <span class="k" data-en="MUSIC">MÚSICA</span>
-      <h3 data-en="Our playlist">Nuestra lista</h3>
-      <p data-en="Songs we send each other.">Canciones que nos pasamos entre nosotros.</p>
-    </article>
+  <div class="grid g5">
+    <a class="plan" id="plan-leer" href="#planes" data-plan="leer">
+      <img src="img/lib_libros.jpg" alt="Hombre leyendo en una tumbona en una terraza de piedra" loading="lazy" style="object-position:50% 50%">
+      <h3 data-en="Read">Leer</h3>
+      <p data-en="The books we are taking this summer.">Los libros que nos llevamos este verano.</p>
+    </a>
+    <a class="plan" id="plan-comer" href="#planes" data-plan="comer">
+      <img src="img/e2_1-10_164746.jpg" alt="Manos con madroños" loading="lazy" style="object-position:50% 30%">
+      <h3 data-en="Eat">Comer</h3>
+      <p data-en="Places where we eat on the island.">Sitios donde comemos en la isla.</p>
+    </a>
+    <a class="plan" id="plan-salir" href="#planes" data-plan="salir">
+      <img src="img/lib_musica.jpg" alt="Dos personas en un descapotable" loading="lazy" style="object-position:70% 50%">
+      <h3 data-en="Go out">Salir</h3>
+      <p data-en="Bars and terraces for the evening.">Bares y terrazas para la tarde.</p>
+    </a>
+    <a class="plan" id="plan-deporte" href="#planes" data-plan="deporte">
+      <img src="img/e2_1-10_175330.jpg" alt="Hombre saliendo del mar sobre las rocas" loading="lazy" style="object-position:50% 45%">
+      <h3 data-en="Sport">Deporte</h3>
+      <p data-en="Where to swim and go sailing.">Dónde nadar y salir a navegar.</p>
+    </a>
+    <a class="plan" id="plan-excursiones" href="#planes" data-plan="excursiones">
+      <img src="img/lib_isla.jpg" alt="Vista de Deià y el mar desde la montaña" loading="lazy" style="object-position:50% 50%">
+      <h3 data-en="Day trips">Excursiones</h3>
+      <p data-en="Walks and boat trips around the island.">Rutas a pie y en barco por la isla.</p>
+    </a>
   </div>
 </section>
 
@@ -339,7 +378,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
 <footer>
   <div class="brand"><img src="img/ses_palma.png" alt="SES Palma"><p>Palma de Mallorca</p></div>
   <div><h4 data-en="SHOP">TIENDA</h4><ul><li data-en="Shirts">Camisas</li><li data-en="Trousers">Pantalones</li><li data-en="Swimwear">Bañadores</li><li data-en="Polos">Polos</li></ul></div>
-  <div><h4 data-en="READ">LEER</h4><ul><li>Lights of Late Summer</li><li data-en="The Library">La Biblioteca</li><li data-en="About us">Nosotros</li></ul></div>
+  <div><h4 data-en="READ">LEER</h4><ul><li>Lights of Late Summer</li><li data-en="Our plans">Nuestros planes</li><li data-en="About us">Nosotros</li></ul></div>
   <div><h4 data-en="HELP">AYUDA</h4><ul><li data-en="Shipping and returns">Envíos y devoluciones</li><li data-en="Size guide">Guía de tallas</li><li>contact@sespalma.com</li></ul></div>
 </footer>
 <div class="legal"><span>© 2026 SES Palma</span><span data-en="Preview, not the live site">Vista previa, no es la web publicada</span></div>
@@ -365,12 +404,27 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
 <script>
 {
   // sol: cada foto muestra el sol hasta que carga
-  document.querySelectorAll('.hero, .duo figure, .wide figure, .card .im').forEach(box=>{
+  document.querySelectorAll('.hero, .duo figure, .card .im').forEach(box=>{
     const img=box.querySelector('img.ph')||box.querySelector('.loading ~ img');
     if(!img)return;
     const done=()=>setTimeout(()=>box.classList.add('loaded'),250);
     if(img.complete&&img.naturalWidth)done();else{img.addEventListener('load',done);img.addEventListener('error',done);}
   });
+
+
+  // carrusel de portada: fundido lento, se para al pasar el ratón o si se pide menos movimiento
+  (()=>{const hero=document.querySelector('.hero');if(!hero)return;
+    const sl=[...hero.querySelectorAll('.slide')],dt=[...hero.querySelectorAll('.dot')];
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,t=null;const DUR=6000;
+    hero.style.setProperty('--dur',DUR+'ms');
+    const go=n=>{i=(n+sl.length)%sl.length;sl.forEach((x,k)=>{const on=k===i;x.classList.toggle('on',on);x.setAttribute('aria-hidden',!on);x.querySelector('.cta').tabIndex=on?0:-1});
+      dt.forEach((d,k)=>{d.classList.remove('on');void d.offsetWidth;d.classList.toggle('on',k===i)});};
+    const play=()=>{if(still)return;clearInterval(t);t=setInterval(()=>go(i+1),DUR)};
+    dt.forEach((d,k)=>d.onclick=()=>{go(k);play()});
+    hero.addEventListener('mouseenter',()=>clearInterval(t));hero.addEventListener('mouseleave',play);
+    let x0=null;hero.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+    hero.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));play()}x0=null});
+    play();})();
 
   // cabecera fija al bajar
   const head=document.getElementById('top');
