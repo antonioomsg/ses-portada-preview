@@ -122,6 +122,25 @@ header.top .menu-btn{display:none}
 .dots .dot.on i::after{transform:scaleX(1);transition:transform var(--dur,6s) linear}
 .hero::after{display:none}
 
+
+/* tarjeta de producto: controles al pasar el ratón */
+.card .ctl{position:absolute;inset:0;z-index:3;pointer-events:none}
+.card .ctl>*{pointer-events:auto}
+.card .arr{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:56px;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .3s}
+.card .arr svg{width:12px;height:22px;stroke:#1A1814;stroke-width:1.2;fill:none}
+.card .arr.p{left:4px}.card .arr.n{right:4px}
+.card .sw{position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:6px;opacity:0;transition:opacity .3s}
+.card .sw i{display:block;width:14px;height:14px;border:1px solid rgba(26,24,20,.18);cursor:pointer}
+.card .sw i.on{outline:1px solid #1A1814;outline-offset:2px}
+.card .sw em{font-style:normal;font-family:Univers,Helvetica,Arial,sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#1A1814;margin-left:2px}
+.card .fav{position:absolute;right:12px;bottom:12px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .3s}
+.card .fav svg{width:19px;height:19px;stroke:#1A1814;stroke-width:1.1;fill:none}
+.card .fav.on svg{fill:#1A1814}
+.card .fav.on{opacity:1}
+@media(hover:hover){.card:hover .arr,.card:hover .sw,.card:hover .fav{opacity:1}}
+@media(hover:none){.card .arr,.card .sw{display:none}.card .fav{opacity:1;right:4px;bottom:4px}}
+.card .im .alt.show{opacity:1}
+
 /* puntos */
 
 /* fila de producto */
@@ -131,7 +150,7 @@ header.top .menu-btn{display:none}
 .card .im{aspect-ratio:7/10;background:#C9B49A;overflow:hidden;position:relative}
 .card .im img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .card .im .alt{position:absolute;inset:0;opacity:0;transition:opacity .35s}
-@media(hover:hover){.card:hover .im .alt{opacity:1}}
+
 .card .tag{position:absolute;left:16px;top:16px;font-weight:500;font-size:10px;letter-spacing:.08em}
 .card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 16px 44px;font-size:14px}
 .card .meta b{font-weight:400;letter-spacing:.01em}
@@ -425,6 +444,30 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
     let x0=null;hero.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
     hero.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));play()}x0=null});
     play();})();
+
+
+  // tarjetas: flechas para cambiar de foto, colores de la prenda y guardar
+  (()=>{const COL={"biel": [{"n": "Cuarto", "hex": "#F1EEE8", "v": 45406602133769}, {"n": "Arena", "hex": "#E4D9BE", "v": 55264696762633}, {"n": "Costa Nord", "hex": "#24402F", "v": 55264696893705}, {"n": "Teula", "hex": "#D48A6E", "v": 55264697024777}, {"n": "Nit", "hex": "#2B3A6B", "v": 57002227007753}], "miquel": [{"n": "Nit", "hex": "#2A3A72", "v": 44214256304393}, {"n": "Cuarto", "hex": "#EFEDE8", "v": 44214272196873}, {"n": "Pino Mediterraneo", "hex": "#5A6B2E", "v": 45357033554185}, {"n": "Deia", "hex": "#C9D3E3", "v": 45357033586953}, {"n": "Arena", "hex": "#CDB08E", "v": 55264712360201}, {"n": "Solam", "hex": "#4F4436", "v": 57002233954569}], "llorenc": [{"n": "Piedra de Santanyi", "hex": "#D9C7A6", "v": 44214317318409}, {"n": "Cuarto", "hex": "#EDE8DE", "v": 45357075038473}, {"n": "Marino", "hex": "#232C47", "v": 44214317351177}], "salvador-bendinat-vermell": [{"n": "Deia", "hex": "#B9C8D6", "v": 45406687330569}, {"n": "Vermell", "hex": "#C26A5F", "v": 45406687166729}], "salvador-miramar": [{"n": "Miramar Pino Mediterraneo", "hex": "#2F4A3A", "v": 55264731627785}], "raul": [{"n": "Cuarto", "hex": "#F0EEE9", "v": 45406649483529}, {"n": "Cala", "hex": "#CBDCCF", "v": 55264710230281}, {"n": "Marino", "hex": "#2D3E6E", "v": 44214300541193}], "joan": [{"n": "Pino Mediterraneo", "hex": "#3A4A33", "v": 55264716652809}, {"n": "Marino", "hex": "#24304F", "v": 57002230153481}]};
+    const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+    const saved=new Set(JSON.parse(localStorage.getItem('ses_fav')||'[]'));
+    const stop=e=>{e.preventDefault();e.stopPropagation()};
+    const arrow=d=>`<span class="arr ${d}" role="button" tabindex="0" aria-label="${d==='p'?'Foto anterior':'Foto siguiente'}"><svg viewBox="0 0 12 22"><path d="${d==='p'?'M11 1 1 11l10 10':'M1 1l10 10L1 21'}"/></svg></span>`;
+    document.querySelectorAll('.card').forEach(card=>{
+      const url=new URL(card.href),h=url.pathname.split('/').pop(),im=card.querySelector('.im'),alt=im.querySelector('.alt');
+      const cur=norm(card.querySelector('.meta small')?.textContent||''),isCur=c=>norm(c.n).includes(cur)||cur.includes(norm(c.n)),cols=[...(COL[h]||[])].sort((x,y)=>isCur(y)-isCur(x));
+      const ctl=document.createElement('div');ctl.className='ctl';
+      let html=alt?arrow('p')+arrow('n'):'';
+      if(cols.length>1){const shown=cols.slice(0,4);
+        html+='<span class="sw">'+shown.map(c=>`<i role="link" tabindex="0" title="${c.n}" aria-label="${c.n}" data-v="${c.v}" class="${isCur(c)?'on':''}" style="background:${c.hex}"></i>`).join('')+(cols.length>4?`<em>+${cols.length-4}</em>`:'')+'</span>';}
+      const key=h+'|'+cur;
+      html+=`<span class="fav${saved.has(key)?' on':''}" role="button" tabindex="0" aria-label="Guardar"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></span>`;
+      ctl.innerHTML=html;im.appendChild(ctl);
+      ctl.querySelectorAll('.arr').forEach(a=>a.addEventListener('click',e=>{stop(e);alt.classList.toggle('show')}));
+      ctl.querySelectorAll('.sw i').forEach(i=>i.addEventListener('click',e=>{stop(e);url.searchParams.set('variant',i.dataset.v);location.href=url.href}));
+      const fav=ctl.querySelector('.fav');fav.addEventListener('click',e=>{stop(e);fav.classList.toggle('on');fav.classList.contains('on')?saved.add(key):saved.delete(key);localStorage.setItem('ses_fav',JSON.stringify([...saved]))});
+      ctl.querySelectorAll('[tabindex]').forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){x.click();stop(e)}}));
+      card.addEventListener('mouseleave',()=>alt&&alt.classList.remove('show'));
+    });})();
 
   // cabecera fija al bajar
   const head=document.getElementById('top');
