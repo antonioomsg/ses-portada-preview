@@ -53,13 +53,6 @@ header.top .menu-btn{display:none}
 .duo figure::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(to top,rgba(0,0,0,.18),transparent);pointer-events:none;z-index:1}
 
 /* puntos */
-.dot{position:absolute;z-index:4;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:18px}
-.dot i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.28),0 0 6px rgba(0,0,0,.35);transition:box-shadow .3s;flex:0 0 auto}
-.dot:hover i,.dot:focus-visible i,.dot.hot i{box-shadow:0 0 0 7px rgba(255,255,255,.34),0 0 6px rgba(0,0,0,.35)}
-.dot span{color:#fff;font-size:12px;letter-spacing:.02em;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
-.dot.l{flex-direction:row-reverse}
-.dot:hover span,.dot:focus-visible span,.dot.hot span{opacity:1}
-.dot[hidden]{display:none}
 
 /* fila de producto */
 .row{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-top:4px}
@@ -69,7 +62,6 @@ header.top .menu-btn{display:none}
 .card .im img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .card .im .alt{position:absolute;inset:0;opacity:0;transition:opacity .35s}
 @media(hover:hover){.card:hover .im .alt{opacity:1}}
-.card.hot .im,.card.flash .im{outline:1px solid var(--ink);outline-offset:-1px}
 .card .tag{position:absolute;left:16px;top:16px;font-weight:500;font-size:10px;letter-spacing:.08em}
 .card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px 44px;font-size:13px}
 .card .meta b{font-weight:400;letter-spacing:.01em}
@@ -149,7 +141,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
   .duo figure{height:auto;aspect-ratio:4/5}
   .duo figcaption{bottom:18px}
   .duo figcaption .t{font-size:16px}
-  .dot span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .bar .long{display:none}
   .bar .short{display:inline}
   .row,.row.r3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -203,16 +194,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
       <div class="loading"><img src="img/ses_sun.png" alt=""></div>
       <img class="ph" src="img/asp_story_alt.jpg" alt="Dos hombres con camisas de lino contra una pared de piedra" style="object-position:50% 50%">
       <a class="fill" href="https://www.sespalma.com/collections/all" tabindex="-1" aria-hidden="true"></a>
-      <a class="dot" href="#c1" data-x="32.7" data-y="60"><i></i><span>Biel · Arena</span></a>
-      <a class="dot l" href="#c2" data-x="64.1" data-y="55"><i></i><span>Miquel · Pino Mediterráneo</span></a>
-      <a class="dot l" href="#c3" data-x="63.5" data-y="91"><i></i><span>Llorenç · Piedra de Santanyí</span></a>
       <figcaption><span class="t" data-en="Linen">Lino</span></figcaption>
     </figure>
     <figure>
       <div class="loading"><img src="img/ses_sun.png" alt=""></div>
       <img class="ph" src="img/e2_3-10_183103.jpg" alt="Hombre con sobrecamisa azul noche en un jardín" style="object-position:50% 40%">
       <a class="fill" href="https://www.sespalma.com/pages/lights-of-late-summer" tabindex="-1" aria-hidden="true"></a>
-      <a class="dot l" href="#c4" data-x="58" data-y="60"><i></i><span>Biel · Nit</span></a>
       <figcaption><span class="t">Lights of Late Summer</span></figcaption>
     </figure>
   </div>
@@ -231,16 +218,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
       <div class="loading"><img src="img/ses_sun.png" alt=""></div>
       <img class="ph" src="img/e2_3-10_135726.jpg" alt="Dos amigos en un muelle junto a las barcas" loading="lazy">
       <a class="fill" href="https://www.sespalma.com/pages/lights-of-late-summer" tabindex="-1" aria-hidden="true"></a>
-      <a class="dot" href="#c5" data-x="61" data-y="58"><i></i><span>Lucas · Cala</span></a>
-      <a class="dot" href="#c6" data-x="31" data-y="69"><i></i><span>Joan · Pino Mediterráneo</span></a>
-      <a class="dot l" href="#c7" data-x="60" data-y="67"><i></i><span>Salvador · Miramar</span></a>
       <figcaption><span class="t" data-en="Polos">Polos</span></figcaption>
     </figure>
     <figure>
       <div class="loading"><img src="img/ses_sun.png" alt=""></div>
       <img class="ph" src="img/e2_1-10_175330.jpg" alt="Hombre saliendo del mar sobre las rocas" loading="lazy">
       <a class="fill" href="https://www.sespalma.com/pages/lights-of-late-summer" tabindex="-1" aria-hidden="true"></a>
-      <a class="dot" href="#c8" data-x="47" data-y="58"><i></i><span>Salvador · Bendinat Vermell</span></a>
       <figcaption><span class="t" data-en="Swimwear">Bañadores</span></figcaption>
     </figure>
   </div>
@@ -260,15 +243,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
       <div class="loading"><img src="img/ses_sun.png" alt=""></div>
       <img class="ph" src="img/e2_1-10_145714.jpg" alt="Hombre con camisa blanca en una calle de piedra" loading="lazy" style="object-position:50% 45%">
       <a class="fill" href="https://www.sespalma.com/pages/lights-of-late-summer" tabindex="-1" aria-hidden="true"></a>
-      <a class="dot l" href="#c9" data-x="48" data-y="40"><i></i><span>Martí · Marès</span></a>
-      <a class="dot l" href="#c10" data-x="47" data-y="88"><i></i><span>Llorenç · Marino</span></a>
       <figcaption><span class="t" data-en="Trousers">Pantalones</span></figcaption>
     </figure>
     <figure>
       <div class="loading"><img src="img/ses_sun.png" alt=""></div>
       <img class="ph" src="img/e2_1-10_164746.jpg" alt="Manos con madroños y una camisa de lino roja" loading="lazy" style="object-position:50% 25%">
       <a class="fill" href="https://www.sespalma.com/pages/lights-of-late-summer" tabindex="-1" aria-hidden="true"></a>
-      <a class="dot" href="#c11" data-x="44" data-y="16"><i></i><span>Emilio · Vermell</span></a>
       <figcaption><span class="t" data-en="Shirts">Camisas</span></figcaption>
     </figure>
   </div>
@@ -344,22 +324,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
     if(img.complete&&img.naturalWidth)done();else{img.addEventListener('load',done);img.addEventListener('error',done);}
   });
 
-  // puntos: posición en la foto original, recolocada según el recorte
-  const placeDots=()=>document.querySelectorAll('.duo figure').forEach(fig=>{
-    const img=fig.querySelector('img.ph');if(!img.naturalWidth)return;
-    const fw=fig.clientWidth,fh=fig.clientHeight,k=Math.max(fw/img.naturalWidth,fh/img.naturalHeight);
-    const dw=img.naturalWidth*k,dh=img.naturalHeight*k;
-    const [px,py]=(getComputedStyle(img).objectPosition||'50% 50%').split(' ').map(v=>parseFloat(v)/100);
-    const ox=(fw-dw)*px,oy=(fh-dh)*py;
-    fig.querySelectorAll('.dot').forEach(d=>{
-      const x=ox+dw*d.dataset.x/100,y=oy+dh*d.dataset.y/100;
-      d.style.left=x+'px';d.style.top=y+'px';
-      d.hidden=x<8||x>fw-8||y<8||y>fh-8;
-    });
-  });
-  document.querySelectorAll('.duo img.ph').forEach(i=>i.addEventListener('load',placeDots));
-  window.addEventListener('resize',placeDots);placeDots();
-
   // cabecera fija al bajar
   const head=document.getElementById('top');
   const onScroll=()=>head.classList.toggle('solid',window.scrollY>window.innerHeight*0.6);
@@ -372,19 +336,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid curre
   openBtn.onclick=()=>{setMenu(true);setTimeout(()=>closeBtn.focus(),50)};
   closeBtn.onclick=()=>setMenu(false);
   drawer.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>setMenu(false)));
-
-  // punto -> lleva a su prenda y la marca
-  document.querySelectorAll('.dot').forEach(d=>{
-    const c=document.querySelector(d.getAttribute('href'));if(!c)return;
-    d.addEventListener('click',e=>{
-      e.preventDefault();
-      c.scrollIntoView({behavior:'smooth',block:'center'});
-      c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600);
-    });
-    const on=()=>{d.classList.add('hot');c.classList.add('hot')},off=()=>{d.classList.remove('hot');c.classList.remove('hot')};
-    d.addEventListener('mouseenter',on);d.addEventListener('mouseleave',off);
-    c.addEventListener('mouseenter',on);c.addEventListener('mouseleave',off);
-  });
 
   // idioma de la web
   const els=[...document.querySelectorAll('[data-en]')];
